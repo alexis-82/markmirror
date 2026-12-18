@@ -5,7 +5,7 @@
 **A Markdown editor for Windows and Linux with a live preview: write on the left, see the formatted document on the right.**<br>
 *Editor Markdown per Windows e Linux con anteprima in tempo reale: scrivi a sinistra, vedi il documento formattato a destra.*
 
-[![Version](https://img.shields.io/badge/version-2.6.2-blue?style=plastic)](CHANGELOG.md)&nbsp;&nbsp;&nbsp;[![Go](https://img.shields.io/badge/Go-00ADD8?style=plastic&logo=go&logoColor=white)](#)&nbsp;&nbsp;&nbsp;[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey?style=plastic)](#)
+[![Version](https://img.shields.io/badge/version-2.7.0-blue?style=plastic)](CHANGELOG.md)&nbsp;&nbsp;&nbsp;[![Go](https://img.shields.io/badge/Go-00ADD8?style=plastic&logo=go&logoColor=white)](#)&nbsp;&nbsp;&nbsp;[![Platform](https://img.shields.io/badge/platform-Windows%20%7C%20Linux-lightgrey?style=plastic)](#)
 
 🇬🇧 [English](#en)&nbsp;&nbsp;·&nbsp;&nbsp;🇮🇹 [Italiano](#it)
 
@@ -50,6 +50,7 @@ MarkMirror is an editor for Markdown documents (`.md` files): you write plain te
 - Full file path in the window title, to tell apart files with the same name
 - Updates from inside the app
 - Commit and push of the open file when it is inside a Git repository (requires Git)
+- Right-click menu to cut, copy and paste; text selected in the preview can be copied too
 
 <a id="installation"></a>
 ## 🚀 Installation
@@ -166,6 +167,7 @@ MarkMirror è un editor per documenti Markdown (file `.md`): scrivi testo sempli
 - Percorso completo del file nel titolo della finestra, per distinguere file con lo stesso nome
 - Aggiornamenti dall'app
 - Commit e push del file aperto quando si trova in un repository Git (serve Git installato)
+- Menu del tasto destro per tagliare, copiare e incollare; si può copiare anche il testo selezionato nell'anteprima
 
 <a id="installazione"></a>
 ## 🚀 Installazione

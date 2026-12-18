@@ -119,6 +119,13 @@ export class Preview {
         root.addEventListener('click', e => this.onClick(e));
     }
 
+    /** Testo selezionato dentro l'anteprima ('' se la selezione è altrove). */
+    selectedText(): string {
+        const sel = window.getSelection();
+        if (!sel || sel.isCollapsed || !this.root.contains(sel.anchorNode)) return '';
+        return sel.toString();
+    }
+
     /** Aggiorna l'anteprima toccando solo i blocchi cambiati. */
     update(source: string, base: string): void {
         const next = Array.from(render(source, base).childNodes);

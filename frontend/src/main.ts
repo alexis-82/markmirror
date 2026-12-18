@@ -7,11 +7,12 @@ import {buildHtml} from './export';
 import {checkUpdatesAtStartup, initUpdates, isUpdating} from './update';
 import {initGit, refreshGit} from './git';
 import {initEmojiPicker} from './emoji-picker';
+import {initContextMenu} from './context-menu';
 import {
     ExportHTML, GetSettings, ImageLink, InitialFile, NewFile, OpenFile, OpenPath, PickImage, Quit, ReloadFile, SaveFile, SaveFileAs, SetModified,
 } from '../wailsjs/go/main/App';
 import {settings as cfg} from '../wailsjs/go/models';
-import {EventsOn, OnFileDrop, WindowSetBackgroundColour} from '../wailsjs/runtime/runtime';
+import {ClipboardSetText, EventsOn, OnFileDrop, WindowSetBackgroundColour} from '../wailsjs/runtime/runtime';
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 
@@ -301,9 +302,43 @@ for (const [event, task] of Object.entries(fileCommands)) {
 // senza chiedere conferma appena parte l'installazione.
 for (const cmd of ['undo', 'redo', 'cut', 'copy', 'paste', 'select-all'] as EditCommand[]) {
     EventsOn(`menu:${cmd}`, () => {
+        if (cmd === 'copy' && copyPreviewSelection()) return;
         if (!isUpdating()) edit(view, cmd);
     });
 }
+
+// Su Linux la copia nativa di WebKitGTK dall'anteprima non arriva agli altri
+// programmi: il testo selezionato passa dal runtime di Wails, come per l'editor.
+function copyPreviewSelection(): boolean {
+    const text = preview.selectedText();
+    if (!text) return false;
+    ClipboardSetText(text);
+    return true;
+}
+
+// Menu del tasto destro: completo nell'editor, solo "Copia" nell'anteprima.
+initContextMenu($('context-menu'), target => {
+    if (target.closest('#preview')) {
+        return [{label: 'Copia', enabled: preview.selectedText() !== '', action: copyPreviewSelection}];
+    }
+    if (!target.closest('#editor')) return [];
+    const hasSelection = view.state.selection.ranges.some(r => !r.empty);
+    const editable = !isUpdating();
+    const run = (cmd: EditCommand) => () => edit(view, cmd);
+    return [
+        {label: 'Taglia', enabled: editable && hasSelection, action: run('cut')},
+        {label: 'Copia', enabled: hasSelection, action: run('copy')},
+        {label: 'Incolla', enabled: editable, action: run('paste')},
+        {label: 'Seleziona tutto', enabled: true, action: run('select-all')},
+    ];
+});
+
+document.addEventListener('keydown', e => {
+    const ctrl = e.ctrlKey || e.metaKey;
+    if (ctrl && !e.shiftKey && !e.altKey && e.key.toLowerCase() === 'c' && copyPreviewSelection()) {
+        e.preventDefault();
+    }
+});
 
 initUpdates({
     exclusive,
